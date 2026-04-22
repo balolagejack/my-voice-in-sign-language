@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jacques Balolage — My Voice Is in Sign Language</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1008;
+      --parchment: #f5f0e8;
+      --warm: #c8773a;
+      --deep: #7c3d12;
+      --gold: #d4a844;
+      --muted: #8a7460;
+      --light: #faf7f2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 4rem 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 30% 40%, rgba(200,119,58,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 70%, rgba(212,168,68,0.10) 0%, transparent 60%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(212,168,68,0.25) 30%, rgba(212,168,68,0.25) 70%, transparent);
+    }
+
+    .hero-inner {
+      position: relative;
+      text-align: center;
+      max-width: 780px;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--parchment);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.65);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s ease both;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm);
+      opacity: 0;
+      animation: fadeUp 1s 0.9s ease both;
+    }
+
+    .hero-location::before,
+    .hero-location::after {
+      content: '—';
+      opacity: 0.4;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 1s 1.4s ease both;
+    }
+
+    .scroll-hint span {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(212,168,68,0.6), transparent);
+      animation: scrollPulse 2s 2s infinite;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote-section {
+      background: var(--warm);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pull-quote-section::before {
+      content: '\201C';
+      position: absolute;
+      top: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 18rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pull-quote {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-style: italic;
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    .pull-quote-attr {
+      margin-top: 1.5rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.8rem;
+      font-style: normal;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--warm);
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+    }
+
+    .content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 1.5rem;
+    }
+
+    .content p {
+      font-size: 1.05rem;
+      color: #3a2e22;
+      margin-bottom: 1.4rem;
+    }
+
+    .content p strong {
+      color: var(--deep);
+      font-weight: 600;
+    }
+
+    /* ── MILESTONE TIMELINE ── */
+    .timeline {
+      margin: 4rem 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--warm), var(--gold));
+      opacity: 0.4;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+      position: relative;
+    }
+
+    .timeline-dot {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--deep);
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* ── IMPACT STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .stat-card {
+      background: var(--parchment);
+      border: 1px solid rgba(212,168,68,0.3);
+      border-radius: 4px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(124,61,18,0.12);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--warm);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER ORNAMENT ── */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      opacity: 0.5;
+      margin: 3rem 0;
+      letter-spacing: 0.5rem;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: var(--ink);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--parchment);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: rgba(245,240,232,0.6);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.4rem;
+      background: var(--warm);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--deep);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--parchment);
+      border-top: 1px solid rgba(212,168,68,0.25);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    footer a { color: var(--warm); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.6; }
+      50%       { opacity: 0.15; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 600px) {
+      .pull-quote-section::before { font-size: 10rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Personal Account — Rights of Persons with Disabilities</p>
+      <h1>My Voice Is in<br/><em>Sign Language</em></h1>
+      <p class="hero-sub">The journey of Jacques Balolage Mulimbwa — Deaf leader, rights advocate, and executive director in the DRC.</p>
+      <span class="hero-location">Goma, North Kivu &nbsp;·&nbsp; Democratic Republic of the Congo</span>
+    </div>
+    <div class="scroll-hint">
+      <span>Read</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="pull-quote-section">
+    <blockquote class="pull-quote">
+      "Don't mistake silence for absence, and don't mistake barriers for inability."
+    </blockquote>
+    <p class="pull-quote-attr">— Jacques Balolage Mulimbwa</p>
+  </section>
+
+  <!-- STORY -->
+  <main class="content">
+
+    <div class="reveal">
+      <p class="section-label">His Story</p>
+      <h2>Born in Goma, Raised in Resilience</h2>
+      <p>Jacques Balolage Mulimbwa was born and raised in Goma, in North Kivu province — a region shaped by conflict, uncertainty, and a deep-rooted resilience. The sixth of eight children, he grew up with an unwavering belief that his Deafness was never a reason to scale back his ambitions.</p>
+      <p>From an early age, he understood that <strong>access isn't just about being in the room</strong> — it's about being able to fully participate, communicate freely, and be recognized with dignity.</p>
+    </div>
+
+    <div class="ornament reveal">✦ ✦ ✦</div>
+
+    <!-- TIMELINE -->
+    <div class="reveal">
+      <p class="section-label">Academic Journey</p>
+      <h2>A Path Forged Despite the Obstacles</h2>
+    </div>
+
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2017</div>
+        <div class="timeline-body">
+          <h3>High School Diploma — Commerce &amp; Computer Science</h3>
+          <p>The first Deaf student in his graduating class to earn this diploma.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2021</div>
+        <div class="timeline-body">
+          <h3>Undergraduate Degree in Accounting — With Distinction</h3>
+          <p>Institut Supérieur de Commerce. During his public thesis defense, he was denied the use of sign language — he responded by writing on the board. A painful moment that exposed the real limits of institutional inclusion.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2023</div>
+        <div class="timeline-body">
+          <h3>Bachelor's Degree in Commercial and Financial Sciences</h3>
+          <p>Institut Supérieur de Commerce — another milestone for Deaf representation in higher education in the DRC.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="reveal">
+      <p class="section-label">Impact</p>
+      <h2>Concrete Action, Transformed Lives</h2>
+    </div>
+
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-number">1,500+</div>
+        <div class="stat-label">Deaf and disabled people reached</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Young leaders trained across Central &amp; East Africa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Organizations led — Equal Access Innovators &amp; Rise for Impact</div>
+      </div>
+    </div>
+
+    <div class="ornament reveal">✦ ✦ ✦</div>
+
+    <div class="reveal">
+      <p class="section-label">His Message</p>
+      <h2>Ambition Isn't Arrogance</h2>
+      <p>Jacques champions a simple but radical conviction: <strong>people with disabilities must be free to be ambitious</strong>. Studying, leading, advocating, building careers — none of these aspirations should be conditional on anyone else's approval.</p>
+      <p>Inclusion, he says, isn't built only in policy documents or conference rooms. It's built in classrooms, community meetings, and families — every time a Deaf student is allowed to sign without having to argue for it first.</p>
+      <p><strong>"Accessibility cannot be treated as a favor. It is a right."</strong></p>
+    </div>
+
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Read the Full Account</h2>
+    <p>Explore Jacques's complete story on the international disability rights repository.</p>
+    <a class="btn" href="https://disability-rights-repository.org/2026/03/23/jacques-balolage-deaf-community-leader-democratic-republic-of-congo/" target="_blank" rel="noopener">
+      Read the Original Article ↗
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Page created to share the story of <a href="https://disability-rights-repository.org/2026/03/23/jacques-balolage-deaf-community-leader-democratic-republic-of-congo/" target="_blank">Jacques Balolage Mulimbwa</a> &nbsp;·&nbsp; Source: <a href="https://disability-rights-repository.org" target="_blank">disability-rights-repository.org</a></p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
